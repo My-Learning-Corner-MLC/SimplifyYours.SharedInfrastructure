@@ -76,5 +76,16 @@ services:
       AUTH_TYPE: DISABLED
       DYNAMIC_CONFIG_ENABLED: "false"
 
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    container_name: simplify-yours-aspire-dashboard
+    ports:
+      - "18888:18888"
+      - "4317:18889"
+      - "4318:18890"
+    environment:
+      DASHBOARD__OTLP__AUTHMODE: ApiKey
+      DASHBOARD__OTLP__PRIMARYAPIKEY: ${SIMPLIFYYOURS_ASPIRE_OTLP_API_KEY:?SIMPLIFYYOURS_ASPIRE_OTLP_API_KEY is required}
+
 volumes:
   simplify-yours-postgres-data:
