@@ -14,6 +14,16 @@ PostgreSQL data is persisted in the `simplify-yours-postgres-data` Docker volume
 
 ZooKeeper is not included. The local Kafka broker runs in KRaft mode with the broker and controller in one container, so a ZooKeeper container would be redundant for this stack.
 
+## Network
+
+All services join a Docker network named `simplifyyours-shared-infra` (explicit,
+stable name — not derived from the Compose project name). Other Compose stacks
+that need to reach `postgres` / `kafka` by container DNS name — for example
+`code/infra/local-dev`, which runs the application services as a separate
+Compose project — attach to this network as `external: true` instead of
+duplicating these services. Start this stack first; the network must already
+exist before a dependent stack can attach to it.
+
 ## Start
 
 ```bash
