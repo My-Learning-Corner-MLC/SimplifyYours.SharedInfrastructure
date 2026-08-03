@@ -93,3 +93,4 @@ networks:
 
 volumes:
   simplify-yours-postgres-data:
+    name: simplify-yours-postgres-data
