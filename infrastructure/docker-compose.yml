@@ -87,5 +87,9 @@ services:
       DASHBOARD__OTLP__AUTHMODE: ApiKey
       DASHBOARD__OTLP__PRIMARYAPIKEY: ${SIMPLIFYYOURS_ASPIRE_OTLP_API_KEY:?SIMPLIFYYOURS_ASPIRE_OTLP_API_KEY is required}
 
+networks:
+  default:
+    name: simplifyyours-shared-infra
+
 volumes:
   simplify-yours-postgres-data:
